@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Industrial Energy AI – Predictive Maintenance System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-industrial-theme">
+
+  <div class="cyber-grid-overlay"></div>
+  <div class="ambient-glow cyan-glow"></div>
+  <div class="ambient-glow blue-glow"></div>
+
+  <!-- Top Bar -->
+  <header class="top-nav">
+    <div class="nav-brand">
+      <div class="brand-symbol">
+        <i data-lucide="zap" class="brand-icon"></i>
+      </div>
+      <div class="brand-text">
+        <span class="brand-title">SMART INDUSTRIAL <span class="highlight-cyan">ENERGY AI</span></span>
+        <span class="brand-subtitle">AI-BASED ENERGY MANAGEMENT & PREDICTIVE MAINTENANCE PLATFORM</span>
+      </div>
+    </div>
+
+    <div class="top-status-metrics">
+      <div class="status-chip machine-health-chip normal" id="topHealthChip">
+        <span class="pulse-indicator"></span>
+        <span class="chip-label">SYSTEM:</span>
+        <span class="chip-val" id="topHealthVal">READY (ONLINE)</span>
+      </div>
+      <div class="status-chip">
+        <i data-lucide="cpu" class="chip-icon"></i>
+        <span>MODELS: <strong class="text-cyan">4 ENSEMBLE ACTIVE</strong></span>
+      </div>
+      <div class="status-chip live-clock-chip">
+        <i data-lucide="clock" class="chip-icon"></i>
+        <span id="liveClock">00:00:00 UTC</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="app-container">
+    
+    <!-- Left Navigation Bar (3 Focused Panels) -->
+    <aside class="sidebar">
+      <div class="nav-section-title">SYSTEM WORKSPACE</div>
+      <nav class="nav-menu">
+        <button class="nav-item active" data-tab="tab-diagnosis">
+          <i data-lucide="activity"></i>
+          <span>1. Machine Diagnosis</span>
+        </button>
+        <button class="nav-item" data-tab="tab-agent">
+          <i data-lucide="git-branch"></i>
+          <span>2. Agentic AI Pipeline</span>
+        </button>
+        <button class="nav-item" data-tab="tab-copilot">
+          <i data-lucide="bot"></i>
+          <span>3. AI Maintenance Chat</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="co-badge-container">
+          <span class="co-tag">CO1: Preprocessing</span>
+          <span class="co-tag">CO2: 4 Detectors</span>
+          <span class="co-tag">CO3: Ensemble</span>
+          <span class="co-tag">CO4: RAG & GenAI</span>
+        </div>
+        <div class="footer-version">Academic Project Defense Demonstration</div>
+      </div>
+    </aside>
+
+    <!-- Main Content Workspace -->
+    <main class="content-workspace">
+
+      <!-- ============================================================== -->
+      <!-- PANEL 1: MACHINE SELECTION, ANOMALY DETECTION & DIAGNOSIS       -->
+      <!-- ============================================================== -->
+      <section id="tab-diagnosis" class="tab-panel active">
+        <div class="panel-header">
+          <div>
+            <h1 class="panel-title">Machine Anomaly Diagnosis & Root Cause</h1>
+            <p class="panel-desc">Select an industrial machine, configure sensor parameters, execute 4-model ensemble anomaly detection, and review root causes.</p>
+          </div>
+        </div>
+
+        <!-- Machine Selector Bar -->
+        <div class="glass-card mb-4">
+          <div class="machine-select-row">
+            <div class="machine-select-col">
+              <label class="form-label"><i data-lucide="hard-drive"></i> Active Machine</label>
+              <select id="machineSelect" class="form-select w-100" onchange="onMachineChange()">
+                <option value="M-101">Machine A: Primary Circulation Pump #1</option>
+                <option value="M-102">Machine B: Main Drive Induction Motor</option>
+                <option value="M-103">Machine C: High-Pressure Feed Valve & Actuator</option>
+                <option value="M-104">Machine D: Auxiliary Cooling Compressor</option>
+              </select>
+            </div>
+            <div class="machine-preset-col">
+              <label class="form-label"><i data-lucide="sparkles"></i> Test Scenario Presets</label>
+              <div class="preset-buttons">
+                <button class="btn btn-sm btn-secondary" onclick="applyPreset('normal')">✅ Nominal Normal</button>
+                <button class="btn btn-sm btn-secondary" onclick="applyPreset('vibration')">🚨 Bearing Vibration</button>
+                <button class="btn btn-sm btn-secondary" onclick="applyPreset('thermal')">🔥 Thermal Overheat</button>
+                <button class="btn btn-sm btn-secondary" onclick="applyPreset('current')">⚡ Current Overload</button>
+                <button class="btn btn-sm btn-secondary" onclick="applyPreset('pressure')">🌊 Pressure Throttling</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="diagnosis-grid">
+          <!-- Left Column: Sensor Values Setting -->
+          <div class="glass-card">
+            <div class="card-header">
+              <div class="card-title">
+                <i data-lucide="sliders" class="text-cyan"></i>
+                Telemetry Settings for Selected Machine
+              </div>
+            </div>
+
+            <form id="sensorForm" onsubmit="event.preventDefault(); runMachineDiagnosis();">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Vibration 1 (Accelerometer RMS g)</label>
+                  <input type="number" step="0.0001" id="valVib1" class="form-input" value="0.0270">
+                </div>
+                <div class="form-group">
+                  <label>Vibration 2 (Accelerometer RMS g)</label>
+                  <input type="number" step="0.0001" id="valVib2" class="form-input" value="0.0396">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Motor Current (A)</label>
+                  <input type="number" step="0.01" id="valCurrent" class="form-input" value="1.30">
+                </div>
+                <div class="form-group">
+                  <label>System Pressure (bar)</label>
+                  <input type="number" step="0.01" id="valPressure" class="form-input" value="0.05">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Fluid Temperature (°C)</label>
+                  <input type="number" step="0.1" id="valTemp" class="form-input" value="75.5">
+                </div>
+                <div class="form-group">
+                  <label>Thermocouple (°C)</label>
+                  <input type="number" step="0.1" id="valThermocouple" class="form-input" value="25.8">
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Supply Voltage (V)</label>
+                  <input type="number" step="0.1" id="valVoltage" class="form-input" value="224.2">
+                </div>
+                <div class="form-group">
+                  <label>Volume Flow Rate (L/min)</label>
+                  <input type="number" step="0.1" id="valFlow" class="form-input" value="32.0">
+                </div>
+              </div>
+
+              <div class="form-actions mt-3">
+                <button type="submit" class="btn btn-primary w-100" id="btnDiagnose">
+                  <i data-lucide="play"></i> Run All 4 AI Models & Diagnose
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right Column: Final Ensemble Decision Banner & 4 Models -->
+          <div class="glass-card">
+            <div class="card-header">
+              <div class="card-title">
+                <i data-lucide="shield-check" class="text-cyan"></i>
+                Ensemble Model Decision & Confidence
+              </div>
+            </div>
+
+            <!-- Banner -->
+            <div class="decision-banner normal" id="diagBanner">
+              <div class="banner-status-badge">
+                <span class="status-badge-text" id="diagStatusText">NORMAL (HEALTHY)</span>
+              </div>
+              <div class="banner-details">
+                <div>Ensemble Anomaly Score: <strong id="diagScore">0.1240</strong></div>
+                <div>Decision Threshold: <strong id="diagThreshold">0.3380</strong></div>
+                <div>Model Anomaly Votes: <strong id="diagVotes">0 / 4 Models</strong></div>
+              </div>
+            </div>
+
+            <!-- 4 Individual Models Grid -->
+            <div class="individual-models-list mt-3">
+              <div class="model-row-item">
+                <div class="m-name">1. Isolation Forest</div>
+                <div class="m-val" id="diagScoreIF">Score: -1.2084 | Threshold: -0.5029</div>
+                <div class="m-vote normal" id="diagVoteIF">NORMAL</div>
+              </div>
+              <div class="model-row-item">
+                <div class="m-name">2. KNN Distance</div>
+                <div class="m-val" id="diagScoreKNN">Score: 0.3473 | Threshold: 0.6164</div>
+                <div class="m-vote normal" id="diagVoteKNN">NORMAL</div>
+              </div>
+              <div class="model-row-item">
+                <div class="m-name">3. PCA Reconstruction</div>
+                <div class="m-val" id="diagScorePCA">Score: 0.0714 | Threshold: 0.3247</div>
+                <div class="m-vote normal" id="diagVotePCA">NORMAL</div>
+              </div>
+              <div class="model-row-item">
+                <div class="m-name">4. PyTorch Autoencoder</div>
+                <div class="m-val" id="diagScoreAE">Score: 0.1565 | Threshold: 0.3809</div>
+                <div class="m-vote normal" id="diagVoteAE">NORMAL</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Diagnostics Output: WHY IT IS HAPPENING & WHAT TO DO -->
+        <div class="diagnostics-summary-grid mt-4">
+          <!-- Why it is happening -->
+          <div class="glass-card">
+            <div class="card-header">
+              <div class="card-title text-cyan">
+                <i data-lucide="help-circle"></i>
+                Why is it happening? (Root Cause Explanation)
+              </div>
+            </div>
+            <div id="diagWhyText" class="diagnosis-text-content">
+              Select or modify sensor values and click <strong>"Run All 4 AI Models & Diagnose"</strong> to see root cause analysis.
+            </div>
+          </div>
+
+          <!-- What to do and why -->
+          <div class="glass-card">
+            <div class="card-header">
+              <div class="card-title text-green">
+                <i data-lucide="check-square"></i>
+                What to do and why? (Actionable Maintenance Plan)
+              </div>
+            </div>
+            <div id="diagWhatToDo" class="diagnosis-text-content">
+              Recommended actions based on ISO 10816 vibration standards and DOE industrial best practices.
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Toolbar: Download Reports & Academic Certification -->
+        <div class="glass-card mt-4 report-download-banner">
+          <div class="report-download-info">
+            <div class="report-badge"><i data-lucide="file-check"></i> OFFICIAL PREDICTIVE MAINTENANCE REPORT</div>
+            <h3 class="report-title">Comprehensive Machine Inspection Report (Academic Project Defense)</h3>
+            <p class="report-subtitle">Contains machine health status, 8-channel telemetry table, 4-model breakdown, Root Cause ("Why It Happened"), Action Plan ("What To Do Now"), and RAG citations.</p>
+          </div>
+          <div class="report-download-actions">
+            <button class="btn btn-download" onclick="downloadMachineReportPdf()" id="btnDownloadPdf">
+              <i data-lucide="download"></i> Download Inspection Report (PDF)
+            </button>
+            <button class="btn btn-secondary" onclick="downloadMachineReportJson()" id="btnDownloadJson">
+              <i data-lucide="code"></i> Export Structured JSON
+            </button>
+          </div>
+        </div>
+
+        <!-- Multi-Machine Plant Overview Card -->
+        <div class="glass-card mt-4">
+          <div class="card-header">
+            <div class="card-title">
+              <i data-lucide="layers" class="text-cyan"></i>
+              Multi-Machine Plant Overview (Compare All 4 Machines)
+            </div>
+            <button class="btn btn-sm btn-secondary" onclick="runFleetComparison()">
+              <i data-lucide="refresh-cw"></i> Evaluate All Machines
+            </button>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Machine ID</th>
+                  <th>Machine Name</th>
+                  <th>Vibration</th>
+                  <th>Current</th>
+                  <th>Pressure</th>
+                  <th>Temp</th>
+                  <th>Ensemble Score</th>
+                  <th>Anomaly Votes</th>
+                  <th>Final Status</th>
+                </tr>
+              </thead>
+              <tbody id="fleetTableBody">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================================================== -->
+      <!-- PANEL 2: AGENTIC AI PIPELINE                                   -->
+      <!-- ============================================================== -->
+      <section id="tab-agent" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <h1 class="panel-title">Autonomous Agentic AI Pipeline</h1>
+            <p class="panel-desc">Autonomous multi-tool workflow: Sensor Analysis → Anomaly Models → RAG Retrieval → Inspection Report → Action Planning.</p>
+          </div>
+          <button class="btn btn-primary" onclick="launchAgenticPipeline()" id="btnRunAgent">
+            <i data-lucide="play-circle"></i> Launch Autonomous Agent
+          </button>
+        </div>
+
+        <!-- Active Machine & Telemetry Snapshot Ingested by Agent -->
+        <div class="glass-card mb-4">
+          <div class="card-header">
+            <div class="card-title">
+              <i data-lucide="cpu" class="text-cyan"></i>
+              Active Telemetry Configuration Ingested from Machine Diagnosis
+            </div>
+            <span class="badge-machine" id="agentMachineBadge">MACHINE: M-101 (Primary Circulation Pump #1)</span>
+          </div>
+          <p class="telemetry-intro-text">
+            The autonomous agent executes its 5-tool sequence on the exact values currently configured in Panel 1. Modifying sensors in Panel 1 updates this live data immediately.
+          </p>
+          <div class="agent-telemetry-grid" id="agentTelemetryGrid">
+            <!-- Populated dynamically with current sensor values -->
+          </div>
+        </div>
+
+        <!-- Pipeline Execution Flow Graphic -->
+        <div class="agent-pipeline-flow">
+          <div class="pipeline-step" id="agStep1">
+            <div class="step-icon-circle"><i data-lucide="search"></i></div>
+            <div class="step-title">Tool 1: Sensor Analysis</div>
+            <div class="step-sub">Evaluates design boundary limits</div>
+            <div class="step-status pending">PENDING</div>
+          </div>
+          <div class="pipeline-arrow"><i data-lucide="chevron-right"></i></div>
+
+          <div class="pipeline-step" id="agStep2">
+            <div class="step-icon-circle"><i data-lucide="shield-alert"></i></div>
+            <div class="step-title">Tool 2: Anomaly Detection</div>
+            <div class="step-sub">Executes 4 models & ensemble</div>
+            <div class="step-status pending">PENDING</div>
+          </div>
+          <div class="pipeline-arrow"><i data-lucide="chevron-right"></i></div>
+
+          <div class="pipeline-step" id="agStep3">
+            <div class="step-icon-circle"><i data-lucide="book-open"></i></div>
+            <div class="step-title">Tool 3: RAG Retrieval</div>
+            <div class="step-sub">Retrieves DOE/SKF technical docs</div>
+            <div class="step-status pending">PENDING</div>
+          </div>
+          <div class="pipeline-arrow"><i data-lucide="chevron-right"></i></div>
+
+          <div class="pipeline-step" id="agStep4">
+            <div class="step-icon-circle"><i data-lucide="file-text"></i></div>
+            <div class="step-title">Tool 4: Inspection Report</div>
+            <div class="step-sub">Compiles structured findings</div>
+            <div class="step-status pending">PENDING</div>
+          </div>
+          <div class="pipeline-arrow"><i data-lucide="chevron-right"></i></div>
+
+          <div class="pipeline-step" id="agStep5">
+            <div class="step-icon-circle"><i data-lucide="list-checks"></i></div>
+            <div class="step-title">Tool 5: Action Planning</div>
+            <div class="step-sub">Synthesizes prioritized plan</div>
+            <div class="step-status pending">PENDING</div>
+          </div>
+        </div>
+
+        <!-- Comprehensive Agent Execution Results Container -->
+        <div id="agentResultsContainer" style="display:none;" class="mt-4">
+          
+          <!-- Tool 1 & 2 Results Side-by-Side -->
+          <div class="grid-2-cols mb-4">
+            <!-- Tool 1 Card -->
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-title text-cyan">
+                  <i data-lucide="search"></i>
+                  Tool 1: Telemetry Boundary Analysis
+                </div>
+                <span class="tool-tag" id="t1StatusBadge">ANALYSIS COMPLETE</span>
+              </div>
+              <div id="t1Content"></div>
+            </div>
+
+            <!-- Tool 2 Card -->
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-title text-cyan">
+                  <i data-lucide="shield-alert"></i>
+                  Tool 2: 4-Model Anomaly Consensus
+                </div>
+                <span class="tool-tag" id="t2StatusBadge">ENSEMBLE VOTES</span>
+              </div>
+              <div id="t2Content"></div>
+            </div>
+          </div>
+
+          <!-- Tool 3 & 4 Results Side-by-Side -->
+          <div class="grid-2-cols mb-4">
+            <!-- Tool 3 Card -->
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-title text-cyan">
+                  <i data-lucide="book-open"></i>
+                  Tool 3: RAG Knowledge Grounding
+                </div>
+                <span class="tool-tag">FAISS RETRIEVED</span>
+              </div>
+              <div id="t3Content"></div>
+            </div>
+
+            <!-- Tool 4 Card -->
+            <div class="glass-card">
+              <div class="card-header">
+                <div class="card-title text-cyan">
+                  <i data-lucide="file-text"></i>
+                  Tool 4: Structured Inspection Findings
+                </div>
+                <span class="tool-tag">ROOT CAUSE</span>
+              </div>
+              <div id="t4Content"></div>
+            </div>
+          </div>
+
+          <!-- Tool 5 Card: Prioritized Maintenance Plan -->
+          <div class="glass-card mb-4">
+            <div class="card-header">
+              <div class="card-title text-green">
+                <i data-lucide="list-checks"></i>
+                Tool 5: Prioritized Maintenance Action Plan & Safety Protocol
+              </div>
+              <span class="tool-tag normal" id="t5UrgencyBadge">PRIORITIZED PLAN</span>
+            </div>
+            <div id="t5Content" class="agent-plan-body"></div>
+          </div>
+
+          <!-- Agent Report Download Bar -->
+          <div class="glass-card report-download-banner">
+            <div class="report-download-info">
+              <div class="report-badge"><i data-lucide="download-cloud"></i> EXPORT AGENT ARTIFACTS</div>
+              <h3 class="report-title">Download Synthesized Agent Inspection Report</h3>
+              <p class="report-subtitle">Export the full 5-tool autonomous investigation report containing root cause analysis and corrective maintenance actions.</p>
+            </div>
+            <div class="report-download-actions">
+              <button class="btn btn-download" onclick="downloadMachineReportPdf()">
+                <i data-lucide="download"></i> Download Inspection Report (PDF)
+              </button>
+              <button class="btn btn-secondary" onclick="downloadMachineReportJson()">
+                <i data-lucide="code"></i> Export JSON Report
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ============================================================== -->
+      <!-- PANEL 3: AI MAINTENANCE CHATBOT (RAG COPILOT)                  -->
+      <!-- ============================================================== -->
+      <section id="tab-copilot" class="tab-panel">
+        <div class="panel-header">
+          <div>
+            <h1 class="panel-title">AI Maintenance Copilot (Chatbot)</h1>
+            <p class="panel-desc">Interactive technical conversational assistant grounded in machine telemetry and DOE & SKF technical engineering guides.</p>
+          </div>
+        </div>
+
+        <div class="copilot-container glass-card">
+          <!-- Chat Messages Area -->
+          <div class="chat-messages-box" id="chatStream">
+            <div class="chat-msg ai">
+              <div class="msg-avatar"><i data-lucide="bot"></i></div>
+              <div class="msg-content">
+                <div class="msg-header">AI Maintenance Copilot · <span class="text-cyan">RAG Grounded</span></div>
+                <p>Hello! I am your AI Predictive Maintenance Copilot. I analyze real-time sensor parameters and cross-reference retrieved industrial manuals to explain root causes and recommend actionable procedures.</p>
+                <p>Ask any technical question or select one of the suggested prompts below.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Suggested Viva / Presentation Questions -->
+          <div class="chat-suggestions">
+            <button class="sug-pill" onclick="sendQuickChat('Why was an anomaly detected on the selected machine?')">Why was an anomaly detected?</button>
+            <button class="sug-pill" onclick="sendQuickChat('Explain the 4 machine learning models used (Isolation Forest, KNN, PCA, Autoencoder)')">Explain the 4 ML models</button>
+            <button class="sug-pill" onclick="sendQuickChat('What causes abnormal vibration in pump bearings according to SKF?')">What causes abnormal vibration?</button>
+            <button class="sug-pill" onclick="sendQuickChat('What are the 4 course outcomes (CO1, CO2, CO3, CO4) of this project?')">Course Outcomes (CO1-CO4)</button>
+            <button class="sug-pill" onclick="sendQuickChat('What does high motor current draw (1.95A) indicate?')">High motor current causes?</button>
+            <button class="sug-pill" onclick="sendQuickChat('Which technical documents support these recommendations?')">Which documents support this?</button>
+          </div>
+
+          <!-- Chat Input -->
+          <form class="chat-input-bar" onsubmit="event.preventDefault(); submitUserChat();">
+            <input type="text" id="userChatInput" class="chat-input-field" placeholder="Ask about machine telemetry, root causes, technical guidance..." autocomplete="off">
+            <button type="submit" class="btn btn-primary" id="btnSendChat">
+              <i data-lucide="send"></i> Send
+            </button>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
